@@ -31,6 +31,6 @@ jobs:
           java-version: 21
 
       - name: Build, test, and checkstyle
-        run: 
+        run: |
           cd santorini
           mvn -B clean verify
