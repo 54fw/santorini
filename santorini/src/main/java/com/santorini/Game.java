@@ -18,6 +18,19 @@ public class Game {
         round++;
     }
 
+    public Player checkWinCondition() {
+        for (Player player : players) {
+            Worker worker;
+            for (int i = 0; i < Player.getNumWorkers(); i++) {
+                worker = player.getWorker(i);
+                if (worker.getCell().getHeight() == Cell.getMaxHeight() - 1) {
+                    return player;
+                }
+            }
+        }
+        return null;
+    }
+
     public Player getCurrentPlayer() {
         return players[round % NUM_PLAYERS];
     }

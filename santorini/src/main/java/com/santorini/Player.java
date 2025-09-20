@@ -46,4 +46,8 @@ public class Player {
         return workers[index];
     }
 
+    public static int getNumWorkers() {
+        return NUM_WORKERS;
+    }
+
 }
