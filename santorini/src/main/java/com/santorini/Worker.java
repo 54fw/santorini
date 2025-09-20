@@ -29,12 +29,16 @@ public class Worker {
     }
 
     public Boolean moveTo(Cell cell) {
-        if (canMoveTo(cell)) {
+        if (!canMoveTo(cell)) {
             return false;
         }
         this.cell.setOccupant(null);
         cell.setOccupant(this);
         this.cell = cell;
         return true;
+    }
+
+    public Cell getCell() {
+        return this.cell;
     }
 }

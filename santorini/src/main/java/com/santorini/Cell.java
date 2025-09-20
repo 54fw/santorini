@@ -22,6 +22,10 @@ public class Cell {
         return height == MAX_HEIGHT;
     }
 
+    public static int getMaxHeight() {
+        return MAX_HEIGHT;
+    }
+
     public int getHeight() {
         return height;
     }
@@ -32,6 +36,14 @@ public class Cell {
 
     public int getY() {
         return y;
+    }
+
+    public Worker getOccupant() {
+        return this.occupant;
+    }
+
+    public void setHeight(int height) {
+        this.height = height;
     }
 
     public void setOccupant(Worker worker) {

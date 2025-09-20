@@ -30,6 +30,7 @@ public class Player {
             return false;
         }
         workers[workerIndex].setCell(cell);
+        cell.setOccupant(workers[workerIndex]);
         return true;
     }
 

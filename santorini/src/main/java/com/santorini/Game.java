@@ -34,4 +34,8 @@ public class Game {
         return grid;
     }
 
+    public Player[] getPlayers() {
+        return players;
+    }
+
 }
