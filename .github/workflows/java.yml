@@ -30,8 +30,7 @@ jobs:
           distribution: microsoft
           java-version: 21
 
-      # Runs type checker for Java files
-      - name: Run on Java files
-        run: |
+      - name: Build, test, and checkstyle
+        run: 
           cd santorini
-          timeout 2m mvn -f pom.xml site
+          mvn -B clean verify
