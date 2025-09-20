@@ -15,13 +15,6 @@ public class Player {
         }
     }
 
-    public Worker getWorker(int index) {
-        if (index < 0 || index >= NUM_WORKERS) {
-            return null; // Invalid index
-        }
-        return workers[index];
-    }
-
     public Boolean placeWorker(int workerIndex, Cell cell) {
         if (workerIndex < 0 || workerIndex >= NUM_WORKERS) {
             return false;
@@ -45,4 +38,12 @@ public class Player {
     public String getName() {
         return name;
     }
+
+    public Worker getWorker(int index) {
+        if (index < 0 || index >= NUM_WORKERS) {
+            return null;
+        }
+        return workers[index];
+    }
+
 }

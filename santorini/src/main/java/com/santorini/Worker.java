@@ -7,10 +7,6 @@ public class Worker {
         this.cell = null;
     }
 
-    public void setCell(Cell cell) {
-        this.cell = cell;
-    }
-
     private Boolean isNeighbor(Cell cell) {
         int dx = Math.abs(cell.getX() - this.cell.getX());
         int dy = Math.abs(cell.getY() - this.cell.getY());
@@ -38,7 +34,26 @@ public class Worker {
         return true;
     }
 
+    public Boolean canBuild(Cell cell) {
+        if (cell == null || cell.isOccupied() || cell == this.cell || cell.hasDome()) {
+            return false;
+        }
+        return isNeighbor(cell);
+    }
+
+    public Boolean build(Cell cell) {
+        if (canBuild(cell)) {
+            cell.buildHeight();
+            return true;
+        }
+        return false;
+    }
+
     public Cell getCell() {
         return this.cell;
+    }
+
+    public void setCell(Cell cell) {
+        this.cell = cell;
     }
 }

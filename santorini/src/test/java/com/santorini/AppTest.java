@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Unit and Integration tests for Santorini project
@@ -105,4 +104,34 @@ public class AppTest {
 
     }
 
+    @Test
+    void testBuildSuccess() {
+        Cell start = grid.getCell(0, 0);
+        Cell target = grid.getCell(0, 1);
+
+        start.setOccupant(worker);
+        worker.setCell(start);
+        boolean result = worker.build(target);
+        assertTrue(result);
+        assertEquals(1, target.getHeight());
+    }
+
+    @Test
+    void testBuildFail() {
+        Cell start = grid.getCell(0, 0);
+        start.setOccupant(worker);
+        worker.setCell(start);
+        Cell target;
+
+        // too high
+        target = grid.getCell(1, 0);
+        for (int i = 0; i < Cell.getMaxHeight(); i++) {
+            target.buildHeight();
+        }
+
+        boolean result = worker.build(target);
+
+        assertFalse(result);
+        assertEquals(Cell.getMaxHeight(), target.getHeight());
+    }
 }

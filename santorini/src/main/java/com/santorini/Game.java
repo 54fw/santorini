@@ -22,20 +22,8 @@ public class Game {
         return players[round % NUM_PLAYERS];
     }
 
-    public boolean placeWorker(int playerIndex, int workerIndex, int x, int y) {
-        if (playerIndex < 0 || playerIndex >= NUM_PLAYERS) {
-            return false;
-        }
-        Player player = players[playerIndex];
-        return player.placeWorker((workerIndex), grid.getCell(x, y));
-    }
-
     public Grid getGrid() {
         return grid;
-    }
-
-    public Player[] getPlayers() {
-        return players;
     }
 
 }

@@ -22,6 +22,10 @@ public class Cell {
         return height == MAX_HEIGHT;
     }
 
+    public void buildHeight() {
+        this.height++;
+    }
+
     public static int getMaxHeight() {
         return MAX_HEIGHT;
     }
