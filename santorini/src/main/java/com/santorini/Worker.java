@@ -2,9 +2,11 @@ package com.santorini;
 
 public class Worker {
     private Cell cell;
+    private final String name;
 
-    public Worker() {
+    public Worker(String name) {
         this.cell = null;
+        this.name = name;
     }
 
     private Boolean isNeighbor(Cell cell) {
@@ -55,5 +57,9 @@ public class Worker {
 
     public void setCell(Cell cell) {
         this.cell = cell;
+    }
+
+    public String getName() {
+        return this.name;
     }
 }

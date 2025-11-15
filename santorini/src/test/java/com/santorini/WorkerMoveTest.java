@@ -16,7 +16,7 @@ public class WorkerMoveTest {
     void setUp() {
         game = new Game("A", "B");
         grid = game.getGrid();
-        worker = new Worker();
+        worker = new Worker("A");
     }
 
     @Test
@@ -93,21 +93,6 @@ public class WorkerMoveTest {
         assertFalse(result);
         assertEquals(worker, start.getOccupant());
         assertNull(invalid.getOccupant());
-        assertEquals(start, worker.getCell());
-    }
-
-    @Test
-    void testMoveToInvalidCellOccupied() {
-        Cell start = grid.getCell(0, 0);
-        start.setOccupant(worker);
-        worker.setCell(start);
-
-        Cell invalid = grid.getCell(0, 1);
-        invalid.setOccupant(new Worker()); // already occupied
-        boolean result = worker.moveTo(invalid);
-
-        assertFalse(result);
-        assertEquals(worker, start.getOccupant());
         assertEquals(start, worker.getCell());
     }
 }

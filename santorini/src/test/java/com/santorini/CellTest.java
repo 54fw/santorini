@@ -14,7 +14,7 @@ public class CellTest {
     void setUp() {
         game = new Game("A", "B");
         grid = game.getGrid();
-        worker = new Worker();
+        worker = new Worker("A");
     }
 
     @Test

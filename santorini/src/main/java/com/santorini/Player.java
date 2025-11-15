@@ -11,7 +11,7 @@ public class Player {
         this.name = name;
         workers = new Worker[NUM_WORKERS];
         for (int i = 0; i < NUM_WORKERS; i++) {
-            workers[i] = new Worker();
+            workers[i] = new Worker(name + "_Worker_" + i);
         }
     }
 

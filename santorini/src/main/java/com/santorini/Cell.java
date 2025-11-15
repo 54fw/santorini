@@ -53,4 +53,10 @@ public class Cell {
     public void setOccupant(Worker worker) {
         this.occupant = worker;
     }
+
+    public CellView getView() {
+        String occupantName = (occupant == null) ? null : occupant.getName();
+        return new CellView(x, y, height, occupantName, true);
+    }
+
 }

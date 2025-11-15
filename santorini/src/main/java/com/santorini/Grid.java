@@ -1,5 +1,8 @@
 package com.santorini;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Grid {
     private Cell[][] cells;
     private static final int GRID_WIDTH = 5;
@@ -21,4 +24,13 @@ public class Grid {
         return cells[x][y];
     }
 
+    public List<CellView> getView() {
+        List<CellView> gridView = new ArrayList<>();
+        for (int x = 0; x < GRID_WIDTH; x++) {
+            for (int y = 0; y < GRID_HEIGHT; y++) {
+                gridView.add(cells[x][y].getView());
+            }
+        }
+        return gridView;
+    }
 }

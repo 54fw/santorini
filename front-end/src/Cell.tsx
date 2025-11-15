@@ -6,11 +6,30 @@ interface Props {
 }
 
 class BoardCell extends React.Component<Props> {
+  rendertower(): string {
+    const height = this.props.cell.height;
+    const occupant = this.props.cell.occupant;
+    if (height === 4) {
+      return '[X]';
+    }
+    let towerStr = '['.repeat(height);
+    if (occupant) {
+      towerStr += occupant;
+    } else {
+      towerStr += '.';
+    }
+    towerStr += ']'.repeat(height);
+    return towerStr;
+  }
+
   render(): React.ReactNode {
-    const playable = this.props.cell.playable ? 'playable' : '';
+    const x = this.props.cell.x;
+    const y = this.props.cell.y;
     return (
-      <div className={`cell ${playable}`}>{this.props.cell.text}</div>
-    )
+      <div id={`cell_${x}_${y}`} className={`cell ${this.props.cell.isSelectable ? 'selectable' : ''}`}>
+        {this.rendertower()}
+      </div>
+    );
   }
 }
 

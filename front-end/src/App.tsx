@@ -30,11 +30,16 @@ class App extends React.Component<Props, GameState> {
    * @param props has type Props
    */
   constructor(props: Props) {
-    super(props)
+    super(props);
     /**
-     * state has type GameState as specified in the class inheritance.
+     * Initialize the state.
      */
-    this.state = { cells: [], currentPlayer: null, winner: null };
+    this.state = {
+      cells: [],
+      currentPlayer: null,
+      winner: null,
+      phase: "initial"
+    };
   }
 
   /**
@@ -42,11 +47,12 @@ class App extends React.Component<Props, GameState> {
    * otherwise, 'this' would become undefined in runtime. This is
    * just an issue of Javascript.
    */
+
   newGame = async () => {
     const response = await fetch('/newgame');
     const json = await response.json();
-    this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'] }
-    );
+    this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'], phase: "initial" });
+    // check cells.selectable
   }
 
   /**
@@ -67,30 +73,22 @@ class App extends React.Component<Props, GameState> {
   }
 
   createCell(cell: Cell, index: number): React.ReactNode {
-    if (cell.playable)
-      /**
-       * key is used for React when given a list of items. It
-       * helps React to keep track of the list items and decide
-       * which list item need to be updated.
-       * @see https://reactjs.org/docs/lists-and-keys.html#keys
-       */
+    if (cell.isSelectable) {
       return (
-        <div key={index}>
-          <a href='/' onClick={this.play(cell.x, cell.y)}>
-            <BoardCell cell={cell}></BoardCell>
-          </a>
+        <div key={index} onClick={this.play(cell.x, cell.y)}>
+          <BoardCell cell={cell}></BoardCell>
         </div>
-      )
-    else
-      return (
-        <div key={index}><BoardCell cell={cell}></BoardCell></div>
-      )
-  }
 
-  undo = async () => {
-    const response = await fetch('/undo');
-    const json = await response.json();
-    this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'] });
+
+      )
+    }
+    return (
+
+      <div key={index}>
+        <BoardCell cell={cell}></BoardCell>
+      </div>
+
+    );
   }
 
   renderInstructions(): React.ReactNode {
@@ -119,28 +117,14 @@ class App extends React.Component<Props, GameState> {
     );
   }
 
-  /**
-   * This function will call after the HTML is rendered.
-   * We update the initial state by creating a new game.
-   * @see https://reactjs.org/docs/react-component.html#componentdidmount
-   */
+
   componentDidMount(): void {
-    /**
-     * setState in DidMount() will cause it to render twice which may cause
-     * this function to be invoked twice. Use initialized to avoid that.
-     */
     if (!this.initialized) {
       this.newGame();
       this.initialized = true;
     }
   }
 
-
-  /**
-   * The only method you must define in a React.Component subclass.
-   * @returns the React element via JSX.
-   * @see https://reactjs.org/docs/react-component.html
-   */
   render(): React.ReactNode {
     return (
       <div className="app">
@@ -153,7 +137,6 @@ class App extends React.Component<Props, GameState> {
 
         <div id="bottombar">
           <button onClick={this.newGame}>New Game</button>
-          <button onClick={async () => this.undo()}>Undo</button>
         </div>
       </div>
     );
