@@ -38,20 +38,31 @@ public class App extends NanoHTTPD {
         String uri = session.getUri();
         Map<String, String> params = session.getParms();
         HashMap<String, Object> response = new HashMap<>();
-        if (uri.equals("/start")) {
-            String player1 = "player1";
-            String player2 = "player2";
-            game = new Game(player1, player2);
-            return newFixedLengthResponse("Game started between " + player1 + " and " + player2);
-        } else if (uri.equals("/newgame")) {
-
+        if (uri.equals("/newgame")) {
             game = new Game("P1", "P2");
             response.put("cells", game.getGrid().getView());
             response.put("currentPlayer", game.getCurrentPlayer().getName());
             response.put("winner", null);
             return newFixedLengthResponse(gson.toJson(response));
+        } else if (uri.equals("/play")) {
+            int x = Integer.parseInt(params.get("x"));
+            int y = Integer.parseInt(params.get("y"));
+            game = game.play(x, y);
+            List<CellView> cells = game.getGrid().getView();
+            response.put("cells", cells);
+            response.put("currentPlayer", game.getCurrentPlayer().getName());
+            Player winner = game.checkWinCondition();
+            response.put("winner", winner != null ? winner.getName() : null);
+            if (game.getStatus().equals("initial")) {
+                for (CellView cell : cells) {
+                    if (cell.occupant() != null) {
+                        CellView newCell = new CellView(cell.x(), cell.y(), cell.height(), cell.occupant(), false);
+                        cells.set(cell.x() * (1 + 1 + 1 + 1 + 1) + cell.y(), newCell);
+                    }
+                }
+            }
+            return newFixedLengthResponse(gson.toJson(response));
         }
-
         return newFixedLengthResponse(uri.toString());
     }
 

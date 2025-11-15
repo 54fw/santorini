@@ -5,6 +5,7 @@ public class Game {
     private Grid grid;
     private final Player[] players;
     private int round;
+    private String status = "initial";
 
     public Game(String player1Name, String player2Name) {
         grid = new Grid();
@@ -20,12 +21,8 @@ public class Game {
 
     public Player checkWinCondition() {
         for (Player player : players) {
-            Worker worker;
-            for (int i = 0; i < Player.getNumWorkers(); i++) {
-                worker = player.getWorker(i);
-                if (worker.getCell().getHeight() == Cell.getMaxHeight() - 1) {
-                    return player;
-                }
+            if (player.isWin()) {
+                return player;
             }
         }
         return null;
@@ -37,6 +34,29 @@ public class Game {
 
     public Grid getGrid() {
         return grid;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public Game play(int x, int y) {
+        // Placeholder for play logic
+        // This method would contain the logic to process a player's move
+        if (status.equals("initial")) {
+            if (players[0].getWorker(0).getCell() == null) {
+                players[0].placeWorker(0, grid.getCell(x, y));
+            } else if (players[0].getWorker(1).getCell() == null) {
+                players[0].placeWorker(1, grid.getCell(x, y));
+                this.newRound();
+            } else if (players[1].getWorker(0).getCell() == null) {
+                players[1].placeWorker(0, grid.getCell(x, y));
+            } else if (players[1].getWorker(1).getCell() == null) {
+                players[1].placeWorker(1, grid.getCell(x, y));
+                status = "ongoing";
+            }
+        }
+        return this;
     }
 
 }

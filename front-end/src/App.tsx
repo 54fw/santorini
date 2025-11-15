@@ -38,7 +38,6 @@ class App extends React.Component<Props, GameState> {
       cells: [],
       currentPlayer: null,
       winner: null,
-      phase: "initial"
     };
   }
 
@@ -51,7 +50,7 @@ class App extends React.Component<Props, GameState> {
   newGame = async () => {
     const response = await fetch('/newgame');
     const json = await response.json();
-    this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'], phase: "initial" });
+    this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'] });
     // check cells.selectable
   }
 

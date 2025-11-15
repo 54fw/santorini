@@ -35,6 +35,16 @@ public class Player {
         return true;
     }
 
+    public Boolean isWin() {
+        for (int i = 0; i < NUM_WORKERS; i++) {
+            Cell cell = workers[i].getCell();
+            if (cell != null && cell.getHeight() == Cell.getMaxHeight() - 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public String getName() {
         return name;
     }

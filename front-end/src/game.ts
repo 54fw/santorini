@@ -2,7 +2,6 @@ interface GameState {
   cells: Cell[];
   currentPlayer: string | null;
   winner: string | null;
-  phase: string | null;
 }
 
 interface Cell {
