@@ -15,7 +15,7 @@ public class WorkerBuildTest {
     void setUp() {
         game = new Game("A", "B");
         grid = game.getGrid();
-        worker = new Worker("A");
+        worker = new Worker("A", 0);
     }
 
     @Test

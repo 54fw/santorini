@@ -1,5 +1,7 @@
 package com.santorini;
 
+import java.util.List;
+
 public class Player {
     private static final int NUM_WORKERS = 2;
 
@@ -11,7 +13,7 @@ public class Player {
         this.name = name;
         workers = new Worker[NUM_WORKERS];
         for (int i = 0; i < NUM_WORKERS; i++) {
-            workers[i] = new Worker(name + "_Worker_" + i);
+            workers[i] = new Worker(name + "_Worker_" + i, i);
         }
     }
 
@@ -33,6 +35,32 @@ public class Player {
         }
         workers[workerIndex].moveTo(cell);
         return true;
+    }
+
+    public List<Cell> getValidMoveCells(int x, int y, Grid grid, Worker worker) {
+        List<Cell> validCells = new java.util.ArrayList<>();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                Cell cell = grid.getCell(x + dx, y + dy);
+                if (worker.canMoveTo(cell)) {
+                    validCells.add(cell);
+                }
+            }
+        }
+        return validCells;
+    }
+
+    public List<Cell> getValidBuildCells(int x, int y, Grid grid, Worker worker) {
+        List<Cell> validCells = new java.util.ArrayList<>();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                Cell cell = grid.getCell(x + dx, y + dy);
+                if (worker.canBuild(cell)) {
+                    validCells.add(cell);
+                }
+            }
+        }
+        return validCells;
     }
 
     public Boolean isWin() {

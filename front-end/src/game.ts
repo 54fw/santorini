@@ -2,6 +2,7 @@ interface GameState {
   cells: Cell[];
   currentPlayer: string | null;
   winner: string | null;
+  lastClickedIndex: number | null;
 }
 
 interface Cell {

@@ -38,6 +38,7 @@ class App extends React.Component<Props, GameState> {
       cells: [],
       currentPlayer: null,
       winner: null,
+      lastClickedIndex: null
     };
   }
 
@@ -50,7 +51,7 @@ class App extends React.Component<Props, GameState> {
   newGame = async () => {
     const response = await fetch('/newgame');
     const json = await response.json();
-    this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'] });
+    this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'], lastClickedIndex: null });
     // check cells.selectable
   }
 
@@ -67,7 +68,7 @@ class App extends React.Component<Props, GameState> {
       e.preventDefault();
       const response = await fetch(`/play?x=${x}&y=${y}`)
       const json = await response.json();
-      this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'] });
+      this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'], lastClickedIndex: x * 5 + y });
     }
   }
 
@@ -75,7 +76,7 @@ class App extends React.Component<Props, GameState> {
     if (cell.isSelectable) {
       return (
         <div key={index} onClick={this.play(cell.x, cell.y)}>
-          <BoardCell cell={cell}></BoardCell>
+          <BoardCell cell={cell} lastClickedIndex={this.state.lastClickedIndex}></BoardCell>
         </div>
 
 
@@ -84,7 +85,7 @@ class App extends React.Component<Props, GameState> {
     return (
 
       <div key={index}>
-        <BoardCell cell={cell}></BoardCell>
+        <BoardCell cell={cell} lastClickedIndex={this.state.lastClickedIndex}></BoardCell>
       </div>
 
     );

@@ -3,10 +3,12 @@ package com.santorini;
 public class Worker {
     private Cell cell;
     private final String name;
+    private final int id;
 
-    public Worker(String name) {
+    public Worker(String name, int id) {
         this.cell = null;
         this.name = name;
+        this.id = id;
     }
 
     private Boolean isNeighbor(Cell cell) {
@@ -18,7 +20,7 @@ public class Worker {
         return true;
     }
 
-    private Boolean canMoveTo(Cell cell) {
+    public Boolean canMoveTo(Cell cell) {
         if (cell == null || cell.isOccupied() || cell == this.cell || cell.getHeight() > this.cell.getHeight() + 1
                 || cell.hasDome()) {
             return false;
@@ -61,5 +63,9 @@ public class Worker {
 
     public String getName() {
         return this.name;
+    }
+
+    public int getId() {
+        return this.id;
     }
 }

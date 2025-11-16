@@ -33,4 +33,12 @@ public class Grid {
         }
         return gridView;
     }
+
+    public void resetSelectableCells() {
+        for (int x = 0; x < GRID_WIDTH; x++) {
+            for (int y = 0; y < GRID_HEIGHT; y++) {
+                cells[x][y].setIsSelectable(false);
+            }
+        }
+    }
 }

@@ -6,12 +6,14 @@ public class Cell {
     private final int y;
     private int height;
     private Worker occupant;
+    private boolean isSelectable;
 
     public Cell(int x, int y) {
         this.x = x;
         this.y = y;
         this.height = 0;
         this.occupant = null;
+        this.isSelectable = true;
     }
 
     public Boolean isOccupied() {
@@ -54,9 +56,13 @@ public class Cell {
         this.occupant = worker;
     }
 
+    public void setIsSelectable(boolean isSelectable) {
+        this.isSelectable = isSelectable;
+    }
+
     public CellView getView() {
         String occupantName = (occupant == null) ? null : occupant.getName();
-        return new CellView(x, y, height, occupantName, true);
+        return new CellView(x, y, height, occupantName, isSelectable);
     }
 
 }

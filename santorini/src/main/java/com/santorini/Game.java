@@ -1,11 +1,15 @@
 package com.santorini;
 
+import java.util.List;
+
 public class Game {
     private static final int NUM_PLAYERS = 2;
     private Grid grid;
     private final Player[] players;
     private int round;
     private String status = "initial";
+    private int lastX;
+    private int lastY;
 
     public Game(String player1Name, String player2Name) {
         grid = new Grid();
@@ -40,10 +44,48 @@ public class Game {
         return status;
     }
 
+    private void setStatus(String status, int x, int y) {
+        this.status = status;
+        if (status.equals("move_from")) {
+            for (int i = 0; i < (1 + 1 + 1 + 1 + 1); i++) {
+                for (int j = 0; j < (1 + 1 + 1 + 1 + 1); j++) {
+                    Cell cell = grid.getCell(i, j);
+                    if (cell.isOccupied()) {
+                        String occupantName = cell.getOccupant().getName();
+                        if (occupantName.startsWith(getCurrentPlayer().getName())) {
+                            cell.setIsSelectable(true);
+                        } else {
+                            cell.setIsSelectable(false);
+                        }
+                    } else {
+                        cell.setIsSelectable(false);
+                    }
+                }
+            }
+        } else if (status.equals("move_to")) {
+            grid.resetSelectableCells();
+            Player currentPlayer = this.getCurrentPlayer();
+            List<Cell> validCells = currentPlayer.getValidMoveCells(x, y, grid,
+                    grid.getCell(x, y).getOccupant());
+            for (Cell cell : validCells) {
+                cell.setIsSelectable(true);
+            }
+        } else if (status.equals("build")) {
+            grid.resetSelectableCells();
+            Player currentPlayer = this.getCurrentPlayer();
+            List<Cell> validCells = currentPlayer.getValidBuildCells(x, y, grid,
+                    grid.getCell(x, y).getOccupant());
+            for (Cell cell : validCells) {
+                cell.setIsSelectable(true);
+            }
+        }
+    }
+
     public Game play(int x, int y) {
         // Placeholder for play logic
         // This method would contain the logic to process a player's move
         if (status.equals("initial")) {
+            grid.getCell(x, y).setIsSelectable(false);
             if (players[0].getWorker(0).getCell() == null) {
                 players[0].placeWorker(0, grid.getCell(x, y));
             } else if (players[0].getWorker(1).getCell() == null) {
@@ -53,9 +95,26 @@ public class Game {
                 players[1].placeWorker(0, grid.getCell(x, y));
             } else if (players[1].getWorker(1).getCell() == null) {
                 players[1].placeWorker(1, grid.getCell(x, y));
-                status = "ongoing";
+                this.newRound();
+                setStatus("move_from", x, y);
             }
         }
+
+        else if (status.equals("move_from")) {
+            setStatus("move_to", x, y);
+        } else if (status.equals("move_to")) {
+            Player currentPlayer = this.getCurrentPlayer();
+            Worker worker = grid.getCell(lastX, lastY).getOccupant();
+            currentPlayer.moveWorker(worker.getId(), grid.getCell(x, y));
+            setStatus("build", x, y);
+        } else if (status.equals("build")) {
+            Worker worker = grid.getCell(lastX, lastY).getOccupant();
+            worker.build(grid.getCell(x, y));
+            this.newRound();
+            setStatus("move_from", x, y);
+        }
+        lastX = x;
+        lastY = y;
         return this;
     }
 
