@@ -17,6 +17,13 @@ public class Player {
         }
     }
 
+    /**
+     * Places a worker on the specified cell.
+     * 
+     * @param workerIndex Index of the worker to place.
+     * @param cell        The cell to place the worker on.
+     * @return True if the placement was successful; otherwise, false.
+     */
     public Boolean placeWorker(int workerIndex, Cell cell) {
         if (workerIndex < 0 || workerIndex >= NUM_WORKERS) {
             return false;
@@ -29,6 +36,13 @@ public class Player {
         return true;
     }
 
+    /**
+     * Moves a worker to the specified cell.
+     * 
+     * @param workerIndex Index of the worker to move.
+     * @param cell        The target cell to move to.
+     * @return True if the move was successful; otherwise, false.
+     */
     public Boolean moveWorker(int workerIndex, Cell cell) {
         if (workerIndex < 0 || workerIndex >= NUM_WORKERS) {
             return false;
@@ -37,6 +51,15 @@ public class Player {
         return true;
     }
 
+    /**
+     * Gets valid move cells for a worker at the specified position.
+     * 
+     * @param x      X coordinate of the worker's current position.
+     * @param y      Y coordinate of the worker's current position.
+     * @param grid   The game grid.
+     * @param worker The worker to check valid moves for.
+     * @return A list of valid cells the worker can move to.
+     */
     public List<Cell> getValidMoveCells(int x, int y, Grid grid, Worker worker) {
         List<Cell> validCells = new java.util.ArrayList<>();
         for (int dx = -1; dx <= 1; dx++) {
@@ -50,6 +73,15 @@ public class Player {
         return validCells;
     }
 
+    /**
+     * Gets valid build cells for a worker at the specified position.
+     * 
+     * @param x      X coordinate of the worker's current position.
+     * @param y      Y coordinate of the worker's current position.
+     * @param grid   The game grid.
+     * @param worker The worker to check valid builds for.
+     * @return A list of valid cells the worker can build on.
+     */
     public List<Cell> getValidBuildCells(int x, int y, Grid grid, Worker worker) {
         List<Cell> validCells = new java.util.ArrayList<>();
         for (int dx = -1; dx <= 1; dx++) {
@@ -63,6 +95,11 @@ public class Player {
         return validCells;
     }
 
+    /**
+     * Checks if the player has won the game.
+     * 
+     * @return True if the player has won; otherwise, false.
+     */
     public Boolean isWin() {
         for (int i = 0; i < NUM_WORKERS; i++) {
             Cell cell = workers[i].getCell();

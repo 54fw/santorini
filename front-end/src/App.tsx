@@ -43,9 +43,10 @@ class App extends React.Component<Props, GameState> {
   }
 
   /**
-   * Use arrow function, i.e., () => {} to create an async function,
-   * otherwise, 'this' would become undefined in runtime. This is
-   * just an issue of Javascript.
+   * newGame will start a new game by calling the backend /newgame API.
+   * It will update the state of the component with the response from
+   * the backend.
+   * @return void
    */
 
   newGame = async () => {
@@ -56,11 +57,12 @@ class App extends React.Component<Props, GameState> {
   }
 
   /**
-   * play will generate an anonymous function that the component
-   * can bind with.
-   * @param x 
-   * @param y 
-   * @returns 
+   * play will play at position (x, y) by calling the backend /play API.
+   * It will update the state of the component with the response from
+   * the backend.
+   * @param x The x coordinate of the cell to play.
+   * @param y The y coordinate of the cell to play.
+   * @return A mouse event handler that performs the play action.
    */
   play(x: number, y: number): React.MouseEventHandler {
     return async (e) => {
@@ -72,6 +74,14 @@ class App extends React.Component<Props, GameState> {
     }
   }
 
+  /**
+    * createCell will create a BoardCell component for the given cell.
+    * If the cell is selectable, it will wrap the BoardCell component
+    * with a div that has an onClick handler to perform the play action.
+    * @param cell The cell data.
+    * @param index The index of the cell in the cells array.
+    * @return A React node representing the cell.
+   */
   createCell(cell: Cell, index: number): React.ReactNode {
     if (cell.isSelectable) {
       return (
@@ -91,6 +101,10 @@ class App extends React.Component<Props, GameState> {
     );
   }
 
+  /**
+    * renderInstructions will render the instructions based on the current state.
+    * @return A React node representing the instructions.
+   */
   renderInstructions(): React.ReactNode {
     const { currentPlayer, winner } = this.state;
 
@@ -117,7 +131,29 @@ class App extends React.Component<Props, GameState> {
     );
   }
 
+  /**
+    * renderLegend will render the legend for the game.
+    * @return A React node representing the legend.
+   */
+  renderLegend(): React.ReactNode {
+    return (
+      <div id="legend">
+        <p><strong>Legend</strong></p>
+        <ul>
+          <li><code>[]</code> indicates the tower height.</li>
+          <li><code>[X]</code> means the cell has a dome.</li>
+          <li>A cell with a yellow border is the last selected cell.</li>
+          <li>A blue cell is clickable.</li>
+        </ul>
+      </div>
+    );
+  }
 
+  /**
+   * componentDidMount is a lifecycle method that is called
+   * after the component is mounted (inserted into the tree).
+   * It is a good place to initiate API calls.
+   */
   componentDidMount(): void {
     if (!this.initialized) {
       this.newGame();
@@ -125,14 +161,21 @@ class App extends React.Component<Props, GameState> {
     }
   }
 
+  /**
+    * render will render the component.
+    * @return A React node representing the component.
+   */
   render(): React.ReactNode {
     return (
       <div className="app">
 
         {this.renderInstructions()}
 
-        <div id="board">
-          {this.state.cells.map((cell, i) => this.createCell(cell, i))}
+        <div id="main-area">
+          {this.renderLegend()}
+          <div id="board">
+            {this.state.cells.map((cell, i) => this.createCell(cell, i))}
+          </div>
         </div>
 
         <div id="bottombar">

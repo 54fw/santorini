@@ -7,6 +7,10 @@ interface Props {
 }
 
 class BoardCell extends React.Component<Props> {
+  /**
+   * rendertower will render the tower in the cell as a string.
+   * @return A string representing the tower.
+   */
   rendertower(): string {
     const height = this.props.cell.height;
     const occupant = this.props.cell.occupant;

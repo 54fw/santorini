@@ -33,6 +33,7 @@ public class App extends NanoHTTPD {
         System.out.println("\nRunning!\n");
     }
 
+    // Handles HTTP requests
     @Override
     public Response serve(IHTTPSession session) {
         String uri = session.getUri();

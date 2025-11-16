@@ -24,6 +24,11 @@ public class Grid {
         return cells[x][y];
     }
 
+    /**
+     * Returns a view representation of the grid.
+     * 
+     * @return A list of {@link CellView} objects representing the grid's state.
+     */
     public List<CellView> getView() {
         List<CellView> gridView = new ArrayList<>();
         for (int x = 0; x < GRID_WIDTH; x++) {
@@ -34,6 +39,9 @@ public class Grid {
         return gridView;
     }
 
+    /**
+     * Resets all cells to be non-selectable.
+     */
     public void resetSelectableCells() {
         for (int x = 0; x < GRID_WIDTH; x++) {
             for (int y = 0; y < GRID_HEIGHT; y++) {

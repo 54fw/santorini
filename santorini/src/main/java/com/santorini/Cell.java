@@ -60,6 +60,11 @@ public class Cell {
         this.isSelectable = isSelectable;
     }
 
+    /**
+     * Returns a view representation of the cell.
+     * 
+     * @return A {@link CellView} object representing the cell's state.
+     */
     public CellView getView() {
         String occupantName = (occupant == null) ? null : occupant.getName();
         return new CellView(x, y, height, occupantName, isSelectable);

@@ -11,6 +11,13 @@ public class Game {
     private int lastX;
     private int lastY;
 
+    /**
+     * Initializes a new game with two players.
+     * 
+     * @param player1Name Name of the first player.
+     * @param player2Name Name of the second player.
+     */
+
     public Game(String player1Name, String player2Name) {
         grid = new Grid();
         players = new Player[NUM_PLAYERS];
@@ -19,10 +26,16 @@ public class Game {
         round = 0;
     }
 
+    // Advances the game to the next round.
     public void newRound() {
         round++;
     }
 
+    /**
+     * Checks if any player has met the win condition.
+     * 
+     * @return The winning {@link Player} if there is one; otherwise, null.
+     */
     public Player checkWinCondition() {
         for (Player player : players) {
             if (player.isWin()) {
@@ -44,6 +57,13 @@ public class Game {
         return status;
     }
 
+    /**
+     * Sets the game status and updates selectable cells accordingly.
+     * 
+     * @param status The new status of the game.
+     * @param x      The x-coordinate of the last selected cell.
+     * @param y      The y-coordinate of the last selected cell.
+     */
     private void setStatus(String status, int x, int y) {
         this.status = status;
         if (status.equals("move_from")) {
@@ -81,6 +101,13 @@ public class Game {
         }
     }
 
+    /**
+     * Processes a player's action.
+     * 
+     * @param x
+     * @param y
+     * @return The updated {@link Game} instance after the move.
+     */
     public Game play(int x, int y) {
         // Placeholder for play logic
         // This method would contain the logic to process a player's move
