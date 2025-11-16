@@ -42,6 +42,29 @@ public class Game {
                 return player;
             }
         }
+        if (status.equals("move_from")) {
+            Player currentPlayer = this.getCurrentPlayer();
+            boolean hasMoves = false;
+            for (int i = 0; i < (1 + 1 + 1 + 1 + 1); i++) {
+                for (int j = 0; j < (1 + 1 + 1 + 1 + 1); j++) {
+                    Cell cell = grid.getCell(i, j);
+                    if (cell.isOccupied()) {
+                        String occupantName = cell.getOccupant().getName();
+                        if (occupantName.startsWith(currentPlayer.getName())) {
+                            List<Cell> validCells = currentPlayer.getValidMoveCells(i, j, grid,
+                                    cell.getOccupant());
+                            if (!validCells.isEmpty()) {
+                                hasMoves = true;
+                            }
+                        }
+                    }
+                }
+            }
+            if (!hasMoves) {
+                // The current player cannot move; the other player wins.
+                return players[(round + 1) % NUM_PLAYERS];
+            }
+        }
         return null;
     }
 
@@ -66,24 +89,21 @@ public class Game {
      */
     private void setStatus(String status, int x, int y) {
         this.status = status;
+        // Reset all cells to non-selectable
+        grid.resetSelectableCells();
         if (status.equals("move_from")) {
-            for (int i = 0; i < (1 + 1 + 1 + 1 + 1); i++) {
-                for (int j = 0; j < (1 + 1 + 1 + 1 + 1); j++) {
-                    Cell cell = grid.getCell(i, j);
-                    if (cell.isOccupied()) {
-                        String occupantName = cell.getOccupant().getName();
-                        if (occupantName.startsWith(getCurrentPlayer().getName())) {
-                            cell.setIsSelectable(true);
-                        } else {
-                            cell.setIsSelectable(false);
-                        }
-                    } else {
-                        cell.setIsSelectable(false);
+            Player currentPlayer = this.getCurrentPlayer();
+            for (Worker worker : currentPlayer.getWorkers()) {
+                Cell cell = worker.getCell();
+                if (cell != null) {
+                    List<Cell> validCells = currentPlayer.getValidMoveCells(cell.getX(), cell.getY(), grid,
+                            worker);
+                    if (!validCells.isEmpty()) {
+                        cell.setIsSelectable(true);
                     }
                 }
             }
         } else if (status.equals("move_to")) {
-            grid.resetSelectableCells();
             Player currentPlayer = this.getCurrentPlayer();
             List<Cell> validCells = currentPlayer.getValidMoveCells(x, y, grid,
                     grid.getCell(x, y).getOccupant());
@@ -91,7 +111,6 @@ public class Game {
                 cell.setIsSelectable(true);
             }
         } else if (status.equals("build")) {
-            grid.resetSelectableCells();
             Player currentPlayer = this.getCurrentPlayer();
             List<Cell> validCells = currentPlayer.getValidBuildCells(x, y, grid,
                     grid.getCell(x, y).getOccupant());

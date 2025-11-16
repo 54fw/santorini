@@ -121,6 +121,10 @@ public class Player {
         return workers[index];
     }
 
+    public Worker[] getWorkers() {
+        return workers;
+    }
+
     public static int getNumWorkers() {
         return NUM_WORKERS;
     }
