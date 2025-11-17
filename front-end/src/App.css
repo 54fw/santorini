@@ -38,6 +38,16 @@
   justify-content: center;
 }
 
+
+.god-row {
+  margin: 2px 0;
+  font-size: 1.6vmin;
+}
+
+.god-row select {
+  font-size: 1.6vmin;
+}
+
 #bottombar button {
   width: 50%;
   margin: 0;

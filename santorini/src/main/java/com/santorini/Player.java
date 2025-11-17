@@ -1,5 +1,7 @@
 package com.santorini;
 
+import com.santorini.God.GodCard;
+
 import java.util.List;
 
 public class Player {
@@ -7,10 +9,12 @@ public class Player {
 
     private final String name;
     private final Worker[] workers;
+    private final GodCard godCard;
 
     // private Worker[] workers;
-    public Player(String name) {
+    public Player(String name, GodCard godCard) {
         this.name = name;
+        this.godCard = godCard;
         workers = new Worker[NUM_WORKERS];
         for (int i = 0; i < NUM_WORKERS; i++) {
             workers[i] = new Worker(name + "_Worker_" + i, i);

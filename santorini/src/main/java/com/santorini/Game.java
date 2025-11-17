@@ -2,6 +2,9 @@ package com.santorini;
 
 import java.util.List;
 
+import com.santorini.God.GodCard;
+import com.santorini.God.GodCardFactory;
+
 public class Game {
     private static final int NUM_PLAYERS = 2;
     private Grid grid;
@@ -16,13 +19,15 @@ public class Game {
      * 
      * @param player1Name Name of the first player.
      * @param player2Name Name of the second player.
+     * @param god1        GodCard for the first player.
+     * @param god2        GodCard for the second player.
      */
 
-    public Game(String player1Name, String player2Name) {
+    public Game(String player1Name, String player2Name, String god1, String god2) {
         grid = new Grid();
         players = new Player[NUM_PLAYERS];
-        players[0] = new Player(player1Name);
-        players[1] = new Player(player2Name);
+        players[0] = new Player(player1Name, GodCardFactory.createGodCard(god1));
+        players[1] = new Player(player2Name, GodCardFactory.createGodCard(god2));
         round = 0;
     }
 
@@ -161,6 +166,7 @@ public class Game {
         }
         lastX = x;
         lastY = y;
+
         return this;
     }
 

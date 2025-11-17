@@ -1,6 +1,6 @@
 import React from 'react';
 import './App.css'; // import the css file to enable your styles.
-import { GameState, Cell } from './game';
+import { AppState, Cell } from './game';
 import BoardCell from './Cell';
 
 /**
@@ -23,7 +23,7 @@ interface Props { }
  * state is the internal value of the component and managed by
  * the component itself.
  */
-class App extends React.Component<Props, GameState> {
+class App extends React.Component<Props, AppState> {
   private initialized: boolean = false;
 
   /**
@@ -34,11 +34,20 @@ class App extends React.Component<Props, GameState> {
     /**
      * Initialize the state.
      */
+    // create a 5*5 grid of cells with height 0 and no occupant
+    const cells: Cell[] = [];
+    for (let i = 0; i < 5; i++) {
+      for (let j = 0; j < 5; j++) {
+        cells.push({ height: 0, occupant: null, x: i, y: j, isSelectable: false });
+      }
+    }
     this.state = {
-      cells: [],
+      cells: cells,
       currentPlayer: null,
       winner: null,
-      lastClickedIndex: null
+      lastClickedIndex: null,
+      player1God: "",
+      player2God: "",
     };
   }
 
@@ -50,10 +59,22 @@ class App extends React.Component<Props, GameState> {
    */
 
   newGame = async () => {
-    const response = await fetch('/newgame');
+    //send gd1 and god2 as parameters
+    const param = `?god1=${this.state.player1God}&god2=${this.state.player2God}`;
+    const response = await fetch(`/newgame${param}`);
     const json = await response.json();
     this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'], lastClickedIndex: null });
     // check cells.selectable
+  }
+
+  cleanSetting = () => {
+    const cells: Cell[] = this.state.cells.map((cell) => ({
+      ...cell,
+      height: 0,
+      occupant: null,
+      isSelectable: false,
+    }));
+    this.setState({ player1God: "", player2God: "", cells: cells, currentPlayer: null, winner: null, lastClickedIndex: null });
   }
 
   /**
@@ -85,7 +106,7 @@ class App extends React.Component<Props, GameState> {
   createCell(cell: Cell, index: number): React.ReactNode {
     if (cell.isSelectable) {
       return (
-        <div key={index} onClick={this.play(cell.x, cell.y)}>
+        <div key={index} onClick={this.play(cell.x, cell.y)} >
           <BoardCell cell={cell} lastClickedIndex={this.state.lastClickedIndex}></BoardCell>
         </div>
 
@@ -101,13 +122,87 @@ class App extends React.Component<Props, GameState> {
     );
   }
 
+  handlePlayer1GodChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    this.setState({ player1God: e.target.value },
+      () => {
+        if (this.state.player1God && this.state.player2God) {
+          this.newGame();
+        }
+      }
+    );
+  };
+
+  handlePlayer2GodChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    this.setState({ player2God: e.target.value },
+      () => {
+        if (this.state.player1God && this.state.player2God) {
+          this.newGame();
+        }
+      }
+    );
+  };
+
+  /**
+    * renderGodSelector will render the god selection dropdowns for both players.
+    * @return A React node representing the god selector.
+   */
+  renderGodSelector(): React.ReactNode {
+    const gods = ['Demeter', 'Hephaestus', 'Minotaur', 'Pan', 'default'];
+
+    return (
+      <div id="god-selector">
+        <div className="god-row">
+          <label>
+            Player 1 god:&nbsp;
+            <select
+              value={this.state.player1God}
+              onChange={this.handlePlayer1GodChange}
+            >
+              <option value="">Select a god…</option>
+              {gods.map((god) => (
+                <option key={god} value={god}>
+                  {god}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="god-row">
+          <label>
+            Player 2 god:&nbsp;
+            <select
+              value={this.state.player2God}
+              onChange={this.handlePlayer2GodChange}
+            >
+              <option value="">Select a god…</option>
+              {gods.map((god) => (
+                <option key={god} value={god}>
+                  {god}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
+    );
+  }
+
   /**
     * renderInstructions will render the instructions based on the current state.
     * @return A React node representing the instructions.
    */
   renderInstructions(): React.ReactNode {
-    const { currentPlayer, winner } = this.state;
+    const { currentPlayer, winner, player1God, player2God } = this.state;
 
+    if (!player1God || !player2God) {
+      return (
+        <div id="instructions">
+          <p>Please select gods for both players to start the game.</p>
+          {this.renderGodSelector()}
+        </div>
+      );
+    }
     if (winner) {
       return (
         <div id="instructions">
@@ -119,7 +214,7 @@ class App extends React.Component<Props, GameState> {
     if (currentPlayer) {
       return (
         <div id="instructions">
-          <p>Current player: {currentPlayer}</p>
+          <p>Current player: {currentPlayer} ({currentPlayer === 'P1' ? player1God : player2God})</p>
         </div>
       );
     }
@@ -156,7 +251,6 @@ class App extends React.Component<Props, GameState> {
    */
   componentDidMount(): void {
     if (!this.initialized) {
-      this.newGame();
       this.initialized = true;
     }
   }
@@ -179,7 +273,7 @@ class App extends React.Component<Props, GameState> {
         </div>
 
         <div id="bottombar">
-          <button onClick={this.newGame}>New Game</button>
+          <button onClick={this.cleanSetting}>New Game</button>
         </div>
       </div>
     );

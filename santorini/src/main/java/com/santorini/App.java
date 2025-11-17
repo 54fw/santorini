@@ -17,7 +17,7 @@ public class App extends NanoHTTPD {
         }
     }
 
-    private Game game;
+    private Game game = new Game("P1", "P2", "DefaultGod", "DefaultGod");
     private static final int DEFAULT_PORT = 8080;
     private Gson gson = new Gson();
 
@@ -40,7 +40,9 @@ public class App extends NanoHTTPD {
         Map<String, String> params = session.getParms();
         HashMap<String, Object> response = new HashMap<>();
         if (uri.equals("/newgame")) {
-            game = new Game("P1", "P2");
+            params.putIfAbsent("god1", "DefaultGod");
+            params.putIfAbsent("god2", "DefaultGod");
+            game = new Game("P1", "P2", params.get("god1"), params.get("god2"));
             List<CellView> cells = game.getGrid().getView();
             response.put("cells", cells);
             response.put("currentPlayer", game.getCurrentPlayer().getName());

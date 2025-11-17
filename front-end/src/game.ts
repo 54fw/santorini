@@ -1,8 +1,13 @@
+interface AppState extends GameState {
+  lastClickedIndex: number | null;
+  player1God: string;
+  player2God: string;
+}
+
 interface GameState {
   cells: Cell[];
   currentPlayer: string | null;
   winner: string | null;
-  lastClickedIndex: number | null;
 }
 
 interface Cell {
@@ -13,4 +18,4 @@ interface Cell {
   isSelectable: boolean;
 }
 
-export type { GameState, Cell }
+export type { GameState, Cell, AppState };

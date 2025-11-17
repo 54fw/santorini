@@ -13,7 +13,7 @@ public class WorkerBuildTest {
 
     @BeforeEach
     void setUp() {
-        game = new Game("A", "B");
+        game = new Game("A", "B", "DefaultGod", "DefaultGod");
         grid = game.getGrid();
         worker = new Worker("A", 0);
     }
