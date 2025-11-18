@@ -51,7 +51,9 @@ public class Player {
         if (workerIndex < 0 || workerIndex >= NUM_WORKERS) {
             return false;
         }
+        Cell fromCell = workers[workerIndex].getCell();
         workers[workerIndex].moveTo(cell);
+        godCard.afterMove(fromCell, cell);
         return true;
     }
 
@@ -111,7 +113,7 @@ public class Player {
                 return true;
             }
         }
-        return false;
+        return godCard.checkWin(false);
     }
 
     public String getName() {

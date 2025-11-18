@@ -11,13 +11,10 @@ public interface GodCard {
         return this.getClass().getSimpleName();
     }
 
-    default boolean checkWin(
-            Player self,
-            Grid grid,
-            Worker lastMovedWorker,
-            Cell from,
-            Cell to,
-            boolean baseWin) {
+    default boolean checkWin(boolean baseWin) {
         return baseWin;
+    }
+
+    default void afterMove(Cell from, Cell to) {
     }
 }
