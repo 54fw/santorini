@@ -2,6 +2,8 @@ interface AppState extends GameState {
   lastClickedIndex: number | null;
   player1God: string;
   player2God: string;
+  isGodPowerAvailable: boolean;
+  isGodPowerUsed: boolean;
 }
 
 interface GameState {

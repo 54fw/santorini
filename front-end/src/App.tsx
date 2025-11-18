@@ -48,6 +48,8 @@ class App extends React.Component<Props, AppState> {
       lastClickedIndex: null,
       player1God: "",
       player2God: "",
+      isGodPowerAvailable: false,
+      isGodPowerUsed: false,
     };
   }
 
@@ -89,7 +91,7 @@ class App extends React.Component<Props, AppState> {
     return async (e) => {
       // prevent the default behavior on clicking a link; otherwise, it will jump to a new page.
       e.preventDefault();
-      const response = await fetch(`/play?x=${x}&y=${y}`)
+      const response = await fetch(`/play?x=${x}&y=${y}`);
       const json = await response.json();
       this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'], lastClickedIndex: x * 5 + y });
     }
@@ -109,8 +111,6 @@ class App extends React.Component<Props, AppState> {
         <div key={index} onClick={this.play(cell.x, cell.y)} >
           <BoardCell cell={cell} lastClickedIndex={this.state.lastClickedIndex}></BoardCell>
         </div>
-
-
       )
     }
     return (
@@ -193,7 +193,7 @@ class App extends React.Component<Props, AppState> {
     * @return A React node representing the instructions.
    */
   renderInstructions(): React.ReactNode {
-    const { currentPlayer, winner, player1God, player2God } = this.state;
+    const { currentPlayer, winner, player1God, player2God, isGodPowerAvailable, isGodPowerUsed } = this.state;
 
     if (!player1God || !player2God) {
       return (
@@ -211,6 +211,16 @@ class App extends React.Component<Props, AppState> {
       );
     }
 
+    if (isGodPowerAvailable && !isGodPowerUsed) {
+      return (
+        <div id="instructions">
+          <p>Current player: {currentPlayer} ({currentPlayer === 'P1' ? player1God : player2God})</p>
+          <p>Your god power is available! Do you want to use it?</p>
+          <button onClick={() => this.setState({ isGodPowerUsed: true })}>Yes</button>
+          <button onClick={() => this.setState({ isGodPowerUsed: false })}>No</button>
+        </div>
+      );
+    }
     if (currentPlayer) {
       return (
         <div id="instructions">

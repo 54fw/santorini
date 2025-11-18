@@ -1,5 +1,7 @@
 package com.santorini.God;
 
+import java.util.List;
+
 import com.santorini.Cell;
 import com.santorini.Grid;
 import com.santorini.Player;
@@ -15,6 +17,11 @@ public interface GodCard {
         return baseWin;
     }
 
-    default void afterMove(Cell from, Cell to) {
+    default List<Cell> getValidMoveCells(List<Cell> baseValidCells, Cell fromCell, Grid grid) {
+        return baseValidCells;
     }
+
+    default void afterMove(Cell from, Cell to, Grid grid) {
+    }
+
 }

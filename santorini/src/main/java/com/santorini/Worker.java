@@ -51,6 +51,13 @@ public class Worker {
         return true;
     }
 
+    public Boolean moveToWithoutCheck(Cell cell) {
+        this.cell.setOccupant(null);
+        cell.setOccupant(this);
+        this.cell = cell;
+        return true;
+    }
+
     /**
      * Checks if the worker can build on the specified cell.
      * 

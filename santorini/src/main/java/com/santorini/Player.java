@@ -45,15 +45,16 @@ public class Player {
      * 
      * @param workerIndex Index of the worker to move.
      * @param cell        The target cell to move to.
+     * @param grid        The game grid.
      * @return True if the move was successful; otherwise, false.
      */
-    public Boolean moveWorker(int workerIndex, Cell cell) {
+    public Boolean moveWorker(int workerIndex, Cell cell, Grid grid) {
         if (workerIndex < 0 || workerIndex >= NUM_WORKERS) {
             return false;
         }
         Cell fromCell = workers[workerIndex].getCell();
         workers[workerIndex].moveTo(cell);
-        godCard.afterMove(fromCell, cell);
+        godCard.afterMove(fromCell, cell, grid);
         return true;
     }
 
@@ -76,7 +77,7 @@ public class Player {
                 }
             }
         }
-        return validCells;
+        return godCard.getValidMoveCells(validCells, worker.getCell(), grid);
     }
 
     /**

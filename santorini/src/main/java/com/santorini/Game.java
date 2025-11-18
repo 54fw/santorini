@@ -156,7 +156,7 @@ public class Game {
         } else if (status.equals("move_to")) {
             Player currentPlayer = this.getCurrentPlayer();
             Worker worker = grid.getCell(lastX, lastY).getOccupant();
-            currentPlayer.moveWorker(worker.getId(), grid.getCell(x, y));
+            currentPlayer.moveWorker(worker.getId(), grid.getCell(x, y), grid);
             setStatus("build", x, y);
         } else if (status.equals("build")) {
             Worker worker = grid.getCell(lastX, lastY).getOccupant();
