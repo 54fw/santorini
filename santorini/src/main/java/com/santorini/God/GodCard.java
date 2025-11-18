@@ -21,7 +21,7 @@ public interface GodCard {
         return baseValidCells;
     }
 
-    default List<Cell> getValidBuildCells(List<Cell> baseValidCells, Cell fromCell, Grid grid) {
+    default List<Cell> getValidBuildCells(List<Cell> baseValidCells, Cell fromCell) {
         return baseValidCells;
     }
 

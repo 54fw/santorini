@@ -113,7 +113,7 @@ public class Player {
                 }
             }
         }
-        return validCells;
+        return godCard.getValidBuildCells(validCells, worker.getCell());
     }
 
     /**

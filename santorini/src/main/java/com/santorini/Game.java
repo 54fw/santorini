@@ -2,7 +2,6 @@ package com.santorini;
 
 import java.util.List;
 
-import com.santorini.God.GodCard;
 import com.santorini.God.GodCardFactory;
 
 public class Game {
