@@ -59,6 +59,20 @@ public class Player {
     }
 
     /**
+     * Builds on the specified cell with the given worker.
+     * 
+     * @param workerIndex Index of the worker to build with.
+     * @param cell        The target cell to build on.
+     * @return True if the build was successful; otherwise, false.
+     */
+    public Boolean buildWithWorker(int workerIndex, Cell cell) {
+        if (workerIndex < 0 || workerIndex >= NUM_WORKERS) {
+            return false;
+        }
+        return workers[workerIndex].build(cell);
+    }
+
+    /**
      * Gets valid move cells for a worker at the specified position.
      * 
      * @param x      X coordinate of the worker's current position.
@@ -115,6 +129,10 @@ public class Player {
             }
         }
         return godCard.checkWin(false);
+    }
+
+    public boolean hasGodCardExtraBuildPhase(List<Cell> validBuildCells, Cell current) {
+        return godCard.hasExtraBuildPhase(validBuildCells, current);
     }
 
     public String getName() {

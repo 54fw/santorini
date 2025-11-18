@@ -45,9 +45,7 @@ public class App extends NanoHTTPD {
             game = new Game("P1", "P2", params.get("god1"), params.get("god2"));
             List<CellView> cells = game.getGrid().getView();
             response.put("cells", cells);
-            response.put("currentPlayer", game.getCurrentPlayer().getName());
             response.put("winner", null);
-            return newFixedLengthResponse(gson.toJson(response));
         } else if (uri.equals("/play")) {
             int x = Integer.parseInt(params.get("x"));
             int y = Integer.parseInt(params.get("y"));
@@ -59,10 +57,17 @@ public class App extends NanoHTTPD {
             }
             List<CellView> cells = game.getGrid().getView();
             response.put("cells", cells);
-            response.put("currentPlayer", game.getCurrentPlayer().getName());
-            return newFixedLengthResponse(gson.toJson(response));
+        } else if (uri.equals("/pass")) {
+            game = game.passGodPower();
+            List<CellView> cells = game.getGrid().getView();
+            response.put("cells", cells);
+            Player winner = game.checkWinCondition();
+            response.put("winner", winner != null ? winner.getName() : null);
         }
-        return newFixedLengthResponse(uri.toString());
+        response.put("currentPlayer", game.getCurrentPlayer().getName());
+        response.put("isGodPowerAvailable", game.isGodPowerAvailable());
+        return newFixedLengthResponse(gson.toJson(response));
+
     }
 
     public static class Test {

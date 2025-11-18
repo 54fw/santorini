@@ -21,7 +21,15 @@ public interface GodCard {
         return baseValidCells;
     }
 
+    default List<Cell> getValidBuildCells(List<Cell> baseValidCells, Cell fromCell, Grid grid) {
+        return baseValidCells;
+    }
+
     default void afterMove(Cell from, Cell to, Grid grid) {
+    }
+
+    default Boolean hasExtraBuildPhase(List<Cell> validBuildCells, Cell currentCell) {
+        return false;
     }
 
 }

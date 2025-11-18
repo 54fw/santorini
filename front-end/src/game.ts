@@ -3,7 +3,6 @@ interface AppState extends GameState {
   player1God: string;
   player2God: string;
   isGodPowerAvailable: boolean;
-  isGodPowerUsed: boolean;
 }
 
 interface GameState {

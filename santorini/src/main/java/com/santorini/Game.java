@@ -13,6 +13,7 @@ public class Game {
     private String status = "initial";
     private int lastX;
     private int lastY;
+    private boolean godPowerAvailable = false;
 
     /**
      * Initializes a new game with two players.
@@ -85,6 +86,10 @@ public class Game {
         return status;
     }
 
+    public boolean isGodPowerAvailable() {
+        return godPowerAvailable;
+    }
+
     /**
      * Sets the game status and updates selectable cells accordingly.
      * 
@@ -94,6 +99,7 @@ public class Game {
      */
     private void setStatus(String status, int x, int y) {
         this.status = status;
+        godPowerAvailable = false;
         // Reset all cells to non-selectable
         grid.resetSelectableCells();
         if (status.equals("move_from")) {
@@ -160,13 +166,33 @@ public class Game {
             setStatus("build", x, y);
         } else if (status.equals("build")) {
             Worker worker = grid.getCell(lastX, lastY).getOccupant();
-            worker.build(grid.getCell(x, y));
-            this.newRound();
-            setStatus("move_from", x, y);
+            int workerId = worker.getId();
+            Player currentPlayer = this.getCurrentPlayer();
+            currentPlayer.getWorker(workerId).build(grid.getCell(x, y));
+            List<Cell> validBuildCells = currentPlayer.getValidBuildCells(lastX, lastY, grid,
+                    currentPlayer.getWorker(workerId));
+            if (currentPlayer.hasGodCardExtraBuildPhase(validBuildCells, grid.getCell(x, y))) {
+                setStatus("build", lastX, lastY);
+                x = lastX;
+                y = lastY;
+                godPowerAvailable = true;
+            } else {
+                this.newRound();
+                setStatus("move_from", x, y);
+            }
         }
         lastX = x;
         lastY = y;
 
+        return this;
+    }
+
+    public Game passGodPower() {
+        if (status.equals("build")) {
+            this.getCurrentPlayer().hasGodCardExtraBuildPhase(null, null);
+            this.newRound();
+            setStatus("move_from", lastX, lastY);
+        }
         return this;
     }
 

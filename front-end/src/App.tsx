@@ -49,7 +49,6 @@ class App extends React.Component<Props, AppState> {
       player1God: "",
       player2God: "",
       isGodPowerAvailable: false,
-      isGodPowerUsed: false,
     };
   }
 
@@ -93,8 +92,14 @@ class App extends React.Component<Props, AppState> {
       e.preventDefault();
       const response = await fetch(`/play?x=${x}&y=${y}`);
       const json = await response.json();
-      this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'], lastClickedIndex: x * 5 + y });
+      this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'], lastClickedIndex: x * 5 + y, isGodPowerAvailable: json['isGodPowerAvailable'] });
     }
+  }
+
+  passGodPower = async () => {
+    const response = await fetch(`/pass`);
+    const json = await response.json();
+    this.setState({ cells: json['cells'], currentPlayer: json['currentPlayer'], winner: json['winner'], isGodPowerAvailable: false });
   }
 
   /**
@@ -193,7 +198,7 @@ class App extends React.Component<Props, AppState> {
     * @return A React node representing the instructions.
    */
   renderInstructions(): React.ReactNode {
-    const { currentPlayer, winner, player1God, player2God, isGodPowerAvailable, isGodPowerUsed } = this.state;
+    const { currentPlayer, winner, player1God, player2God, isGodPowerAvailable } = this.state;
 
     if (!player1God || !player2God) {
       return (
@@ -211,13 +216,12 @@ class App extends React.Component<Props, AppState> {
       );
     }
 
-    if (isGodPowerAvailable && !isGodPowerUsed) {
+    if (isGodPowerAvailable) {
       return (
         <div id="instructions">
           <p>Current player: {currentPlayer} ({currentPlayer === 'P1' ? player1God : player2God})</p>
-          <p>Your god power is available! Do you want to use it?</p>
-          <button onClick={() => this.setState({ isGodPowerUsed: true })}>Yes</button>
-          <button onClick={() => this.setState({ isGodPowerUsed: false })}>No</button>
+          <p>Your god power is available!</p>
+          <button onClick={() => this.passGodPower()}> pass god power </button>
         </div>
       );
     }
